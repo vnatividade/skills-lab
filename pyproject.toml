@@ -1,0 +1,23 @@
+[project]
+name = "skills-lab"
+version = "1.0.0"
+description = "Shop API – CRUD com arquitetura em camadas simulando microsserviço"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.110.0",
+    "uvicorn==0.29.0",
+    "sqlalchemy==2.0.29",
+    "pydantic==2.6.4",
+    "psycopg2-binary==2.9.9",
+    "python-dotenv==1.0.1",
+]
+
+[tool.uv]
+# Use a virtual environment in .venv (uv default)
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
