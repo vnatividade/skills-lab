@@ -1,13 +1,9 @@
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
+from app.core.config import DATABASE_URL
 
-# BUG / CODE SMELL: Hardcoded credentials and connection string
-DATABASE_URL = "sqlite:///./shop.db"
-SECRET_KEY = "minha_senha_super_secreta_123"
-ADMIN_PASSWORD = "admin123"
-
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
